@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Snowy JS Box</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="snow"></div>
+
+    <h1 class="title">❄ SNOWY JS BOX ❄</h1>
+
+    <!-- ONE FIXED IMAGE SLIDER -->
+    <div class="slider">
+
+        <div class="slides" id="slides">
+
+            <img src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=900"
+            alt="Snowy mountains">
+
+            <img src="https://images.unsplash.com/photo-1455156218388-5e61b526818b?w=900"
+            alt="Snowy forest">
+
+            <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=900"
+            alt="Winter landscape">
+
+        </div>
+
+        <button class="prev" onclick="moveSlide(-1)">❮</button>
+        <button class="next" onclick="moveSlide(1)">❯</button>
+
+        <div class="counter" id="counter">1 / 3</div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+        <button onclick="window.location.href='https://www.youtube.com'">
+            BUTTON 1
+        </button>
+
+        <button onclick="window.location.href='https://www.youtube.com'">
+            BUTTON 2
+        </button>
+
+        <button onclick="window.location.href='https://www.youtube.com'">
+            BUTTON 3
+        </button>
+
+        <button onclick="window.location.href='https://www.youtube.com'">
+            BUTTON 4
+        </button>
+
+    </div>
+
+    <script>
+
+        let currentSlide = 0;
+
+        const slides = document.getElementById("slides");
+        const counter = document.getElementById("counter");
+        const totalSlides = slides.children.length;
+
+        function moveSlide(direction) {
+
+            currentSlide =
+                (currentSlide + direction + totalSlides) % totalSlides;
+
+            slides.style.transform =
+                `translateX(-${currentSlide * 100}%)`;
+
+            counter.textContent =
+                `${currentSlide + 1} / ${totalSlides}`;
+
+        }
+
+        // Automatic image changing
+        setInterval(() => {
+            moveSlide(1);
+        }, 4000);
+
+
+        // FALLING SNOW
+        const snowContainer = document.querySelector(".snow");
+
+        for (let i = 0; i < 80; i++) {
+
+            const snowflake = document.createElement("span");
+
+            snowflake.classList.add("snowflake");
+
+            snowflake.innerHTML = "❄";
+
+            snowflake.style.left = Math.random() * 100 + "%";
+            snowflake.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            snowflake.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            snowflake.style.fontSize =
+                (Math.random() * 12 + 8) + "px";
+
+            snowContainer.appendChild(snowflake);
+
+        }
+
+    </script>
+
+</body>
+</html>
